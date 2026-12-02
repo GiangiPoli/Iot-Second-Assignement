@@ -24,7 +24,8 @@ void SweepingTask::sweep(){
         s = 0;
         dir = 1;
     }
-    pMotor->setPosition(s * 180 / (N - 1));
+    int angle = s * (180/(N - 1));
+    pMotor->setPosition(angle);
     pContext->setSector(s);
     pContext->setNewSector();
 }
@@ -32,6 +33,8 @@ void SweepingTask::sweep(){
 void SweepingTask::tick(){
     switch (state){    
     case IDLE: {
+        pMotor->off();
+        Serial.println("idle sweep");
         resetSweep();
         if (pContext->isWorking()) {
             pContext->setNewSector();
@@ -40,6 +43,10 @@ void SweepingTask::tick(){
         break;
     }
     case WORKING: {
+        if (!pMotor->isOn()) {
+            pMotor->on();
+        }
+        Serial.println("working sweep");
         if (pContext->isPreAlarm()) {
             setState(PRE_ALARM);
         } else if (pContext->isIdle()) {
@@ -52,6 +59,7 @@ void SweepingTask::tick(){
         break;       
     }
     case PRE_ALARM: { 
+        Serial.println("pre alarm sweep");
         if (pContext->isAlarm()) {
             setState(ALARM);
         } else if (pContext->isWorking()) {
@@ -62,6 +70,7 @@ void SweepingTask::tick(){
         break;       
     }
     case ALARM: {
+        Serial.println("alarm sweep");
         pPot->sync();
         pMotor->setPosition(pPot->getValue() * 180);
         if (pContext->isWorking()) {
@@ -77,6 +86,8 @@ void SweepingTask::setState(int newState){
     state = newState;
     if (newState == PRE_ALARM) {
         this->setPeriod(S2);
+    } else if (newState == ALARM){
+        this->setPeriod(S3);
     } else {
         this->setPeriod(S1);
     }

@@ -1,4 +1,5 @@
 #include "Context.h"
+#include <Arduino.h>
 
 Context::Context(){
   state = ST_IDLE;
@@ -46,6 +47,7 @@ bool Context::isWorking(){
 }
 
 void Context::setIdle(){
+  Serial.println("setting system in idle");
   state = ST_IDLE;
   clearScan();
 }
@@ -75,14 +77,17 @@ void Context::clearScan(){
 }
 
 void Context::setAlarm(){
+  Serial.println("setting system in alarm");
   state = ST_ALARM;
 }
 
 void Context::setPreAlarm(){
+  Serial.println("setting system in pre-alarm");
   state = ST_PRE_ALARM;
 }
 
 void Context::setWorking(){
+  Serial.println("setting system in working");
   state = ST_WORKING;
 }
 

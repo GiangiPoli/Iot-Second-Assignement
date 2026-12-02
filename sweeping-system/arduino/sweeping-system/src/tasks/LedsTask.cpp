@@ -11,6 +11,7 @@ LedsTask::LedsTask(Led* greenLed, Led* redLed, Context* pContext):
 void LedsTask::tick(){
     switch (state){   
     case IDLE: {
+         Serial.println("Idle led");
         if (this->checkAndSetJustEntered()){
             redLed->switchOff();
             greenLed->switchOff();
@@ -21,6 +22,7 @@ void LedsTask::tick(){
         break;
     }
     case WORKING: {
+         Serial.println("Working led");
         if (this->checkAndSetJustEntered()){
             redLed->switchOff();
             greenLed->switchOn();
@@ -34,6 +36,7 @@ void LedsTask::tick(){
         break;
     }
     case ALARM: {
+        Serial.println("alarm led");
         redLed->invert();
         if (pContext->isPreAlarm() || pContext->isWorking()) {
             setState(WORKING);

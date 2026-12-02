@@ -3,8 +3,9 @@
 
 #define NO_OBJ_DETECTED -1.0
 #define N 6
-#define S1 100
-#define S2 50
+#define S1 500
+#define S2 350
+#define S3 50
 
 #define BTN_START 2
 #define BTN_STOP 3
@@ -17,9 +18,9 @@
 #define GREEN_LED 13
 #define POT_PIN A0
 
-#define SCHED_PERIOD ?
+#define SCHED_PERIOD 50
 #define LEDS_PERIOD 250
-#define MOTOR_PERIOD 100
+#define MOTOR_PERIOD 500
 #define SONAR_PERIOD 50
 #define BUTTONS_PERIOD 50
 #define D2 2.0
