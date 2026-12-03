@@ -10,6 +10,7 @@ void ServoMotorImpl::on(){
   // updated values: min is 544, max 2400 (see ServoTimer2 doc)
   motor.attach(pin); //, 544, 2400);    
   _on = true;
+  Serial.println("servo acceso");
 }
 
 bool ServoMotorImpl::isOn(){
@@ -31,5 +32,6 @@ void ServoMotorImpl::setPosition(int angle){
 
 void ServoMotorImpl::off(){
   _on = false;
-  motor.detach();    
+  motor.detach();
+  Serial.println("servo off");    
 }
