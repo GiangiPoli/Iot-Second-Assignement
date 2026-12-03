@@ -33,7 +33,6 @@ void SweepingTask::sweep(){
 void SweepingTask::tick(){
     switch (state){    
     case IDLE: {
-        pMotor->off();
         Serial.println("idle sweep");
         resetSweep();
         if (pContext->isWorking()) {
@@ -43,9 +42,7 @@ void SweepingTask::tick(){
         break;
     }
     case WORKING: {
-        if (!pMotor->isOn()) {
-            pMotor->on();
-        }
+        pMotor->on();        
         Serial.println("working sweep");
         if (pContext->isPreAlarm()) {
             setState(PRE_ALARM);
@@ -55,10 +52,12 @@ void SweepingTask::tick(){
             setState(ALARM);
         } else {
             sweep();
+            pMotor->off();
         }
         break;       
     }
-    case PRE_ALARM: { 
+    case PRE_ALARM: {
+        pMotor->on();
         Serial.println("pre alarm sweep");
         if (pContext->isAlarm()) {
             setState(ALARM);
@@ -66,10 +65,12 @@ void SweepingTask::tick(){
             setState(WORKING);
         } else {
             sweep();
+            pMotor->off();
         }
         break;       
     }
     case ALARM: {
+        pMotor->on();
         Serial.println("alarm sweep");
         pPot->sync();
         pMotor->setPosition(pPot->getValue() * 180);
@@ -83,6 +84,7 @@ void SweepingTask::tick(){
 }
 
 void SweepingTask::setState(int newState){
+    pMotor->off();
     state = newState;
     if (newState == PRE_ALARM) {
         this->setPeriod(S2);
