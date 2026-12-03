@@ -8,6 +8,7 @@
 #include "devices/ServoMotorImpl.h"
 #include "kernel/Logger.h"
 #include "devices/Pot.h"
+#include "devices/LCD_I2C.h"
 
 void wakeUp(){}
 
@@ -21,9 +22,13 @@ HWPlatform::HWPlatform(){
   start = new ButtonImpl(BTN_START);
   stop = new ButtonImpl(BTN_STOP);
   reset = new ButtonImpl(BTN_RST);
+  lcd = new Lcd_I2C();
 }
 
 void HWPlatform::init(){
+  lcd->init();
+  lcd->setCursor(2,1);
+  lcd->write("Hello World!");
 }
 
 Potentiometer* HWPlatform::getPot(){
