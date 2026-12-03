@@ -7,7 +7,6 @@
 SweepingTask::SweepingTask(Potentiometer* pPot,ServoMotor* pMotor, Context* pContext): 
     pPot(pPot), pMotor(pMotor), pContext(pContext){
     setState(IDLE);
-    pMotor->on();
 }
 
 void SweepingTask::resetSweep(){
@@ -34,6 +33,7 @@ void SweepingTask::sweep(){
 void SweepingTask::tick(){
     switch (state){    
     case IDLE: {
+        pMotor->off();
         Serial.println("idle sweep");
         resetSweep();
         if (pContext->isWorking()) {
@@ -42,7 +42,10 @@ void SweepingTask::tick(){
         }
         break;
     }
-    case WORKING: {      
+    case WORKING: {
+        if (!pMotor->isOn()) {
+            pMotor->on();
+        }     
         Serial.println("working sweep");
         if (pContext->isPreAlarm()) {
             setState(PRE_ALARM);
