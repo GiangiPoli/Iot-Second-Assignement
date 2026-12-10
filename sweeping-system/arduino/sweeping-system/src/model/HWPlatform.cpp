@@ -8,9 +8,7 @@
 #include "devices/ServoMotorImpl.h"
 #include "kernel/Logger.h"
 #include "devices/Pot.h"
-#include "devices/LCD_I2C.h"
-
-void wakeUp(){}
+#include "devices/Lcd_I2C.h"
 
 HWPlatform::HWPlatform(){
   greenLed = new Led(GREEN_LED);
@@ -26,6 +24,7 @@ HWPlatform::HWPlatform(){
 }
 
 void HWPlatform::init(){
+  lcd->setup(); 
 }
 
 Potentiometer* HWPlatform::getPot(){
@@ -71,4 +70,3 @@ Lcd_I2C* HWPlatform::getLcd(){
 void HWPlatform::test(){
  
 }
-
