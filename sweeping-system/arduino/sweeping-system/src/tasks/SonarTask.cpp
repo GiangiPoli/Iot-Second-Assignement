@@ -17,10 +17,8 @@ void SonarTask::tick() {
 
     valid = (d != NO_OBJ_DETECTED);
     if (valid && d < D1) {
-        Serial.println("object in alarm range");
         pContext->setAlarm();
     } else if (valid && d <= D2 && pContext->isWorking()) {
-        Serial.println("object in pre-alarm range");
         pContext->setPreAlarm();
     } else if (pContext->isPreAlarm() && !pContext->anyObjectInRange()) {
         pContext->setWorking();
