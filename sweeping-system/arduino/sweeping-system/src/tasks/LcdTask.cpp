@@ -32,10 +32,6 @@ void LcdTask::tick(){
     float d = pContext->getDistance(s);
 
     printLine(0, "Stato: " + st);
-    if (pContext->isAlarm()) {
-        printLine(1, "Controllo: POT");
-    }  
- 
     printLine(1, "Settore: " + String(s + 1) + "/" + String(N));
     printLine(2, d == NO_OBJ_DETECTED ? String("Nessun oggetto")
                                           : "Dist: " + String(d, 2) + " m");
