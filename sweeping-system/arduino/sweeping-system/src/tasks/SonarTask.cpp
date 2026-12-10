@@ -1,5 +1,6 @@
 #include "tasks/SonarTask.h"
 #include "kernel/Logger.h"
+#include "kernel/MsgService.h"
 #include "config.h"
 
 SonarTask::SonarTask(Sonar* sonar, Context* pContext, TempSensorTMP36* tempSensor)
@@ -13,7 +14,9 @@ void SonarTask::tick() {
     pContext->clearNewSector();
     sonar->setTemperature(tempSensor->getTemperature());
     d = sonar->getDistance();
-    pContext->setDistance(pContext->getSector(), d);
+    s = pContext->getSector();
+    pContext->setDistance(s, d);
+    MsgService.sendMsg("sw:SECTOR:" + String(s) + ":" + String(d, 2));
 
     valid = (d != NO_OBJ_DETECTED);
     if (valid && d < D1) {

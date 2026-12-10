@@ -27,6 +27,7 @@ private:
   bool justEntered;
 
   float d;
+  int s;
   bool active, valid;
 };
 

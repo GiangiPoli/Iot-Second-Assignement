@@ -23,6 +23,8 @@ public class MonitoringAgent extends Thread {
 				// logger.log("new msg: "+msg);				
 				if (msg.startsWith(APP_PREFIX)){
 					String cmd = msg.substring(APP_PREFIX.length()); 
+					String parts = cmd.split(":")[0];
+					System.out.println("new command: "+cmd);
 					logger.log("new command: "+cmd);				
 
 				} else if (msg.startsWith(LOG_PREFIX)){

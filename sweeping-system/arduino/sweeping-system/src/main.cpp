@@ -81,7 +81,7 @@ void loop() {
   //Se il sistema rimane in Idle per più di un secondo va in deep sleep
   static int idleTicks = 0;
   if (pContext->isIdle()) {
-    if (++idleTicks > 20) {   Serial.println("Buonanotte");idleTicks = 0; goToSleep(); }
+    if (++idleTicks > 20) { idleTicks = 0; goToSleep(); }
   } else {
     idleTicks = 0;
   }
