@@ -9,17 +9,16 @@
 class LcdTask: public Task {
 
 public:
-  LcdTask(Lcd_I2C* lcd, Context* pContext); 
+  LcdTask(Lcd_I2C* lcd, Context* pContext);
   void tick();
 
 private:
- bool checkAndSetJustEntered();
+  void printLine(int row, String text);
 
- bool justEntered;
- bool prova = true;
+  bool wasIdle;
 
- Lcd_I2C* lcd;
- Context* pContext;
-
+  Lcd_I2C* lcd;
+  Context* pContext;
 };
+
 #endif
