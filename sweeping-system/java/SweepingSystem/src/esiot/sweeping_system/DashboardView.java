@@ -6,6 +6,7 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.LayoutManager;
 import java.awt.RenderingHints;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
@@ -13,36 +14,36 @@ import java.awt.event.WindowEvent;
 import java.util.LinkedList;
 
 import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 
 class DashboardView extends JFrame implements ActionListener  {
 
+	/*
+	 * Lo start e stop servono per la parte opzionale (SE LA VOLGIAMO FARE) 
+	*/
 	private JButton start;
 	private JButton stop;
-	
-	private JTextField sweepingCount;
+
+
+	private JLabel stateLabel = new JLabel();
+	private DefaultTableModel tableModel = 
+		new DefaultTableModel(new Object[]{"Settore", "Oggetto", "Distanza (m)"}, 0);
+	private final int N = 6;
 	
 	private DashboardController controller;	
+	private Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
 	
 	public DashboardView(){
 		super(".:: Sweeping System ::.");
-		setSize(600,150);
-		this.setResizable(false);
+		this.setResizable(true );
 		
+		for(int i = 0; i < N; i++){tableModel.addRow(new Object[]{i+1, "--", "--"});}
+		JTable table = new JTable(tableModel); 
+		table.setFillsViewportHeight(true);
+		JScrollPane scrollPane = new JScrollPane(table);
+
 		JPanel mainPanel = new JPanel();
-		mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
-		mainPanel.add(Box.createRigidArea(new Dimension(0,20)));
-		
-		JPanel infoLine = new JPanel();
-		infoLine.setLayout(new BoxLayout(infoLine, BoxLayout.LINE_AXIS));
-		sweepingCount = new JTextField("--");
-		sweepingCount.setEditable(false);
-		sweepingCount.setPreferredSize(new Dimension(200,15));
-		infoLine.add(new JLabel("Sweeping count:"));
-		infoLine.add(sweepingCount);
-		
-		mainPanel.add(infoLine);
-		mainPanel.add(Box.createRigidArea(new Dimension(0,20)));
-		mainPanel.setPreferredSize(new Dimension(200,20));
+		mainPanel.setLayout(new BorderLayout());
 
 		JPanel buttonPanel = new JPanel();
 		start = new JButton("Start");
@@ -54,10 +55,19 @@ class DashboardView extends JFrame implements ActionListener  {
 		buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.X_AXIS));	    
 		buttonPanel.add(stop);
 		buttonPanel.add(start);
-		
-		mainPanel.add(buttonPanel);
-		mainPanel.add(Box.createRigidArea(new Dimension(0,20)));
-		setContentPane(mainPanel);	
+
+        mainPanel.setPreferredSize(new Dimension(
+            (int) (screen.width * 0.7),
+            (int) (screen.height * 0.6)
+        ));
+
+		mainPanel.add(scrollPane, BorderLayout.CENTER);
+		mainPanel.add(buttonPanel, BorderLayout.SOUTH);
+        this.setLayout(new BorderLayout());
+        this.add(mainPanel, BorderLayout.CENTER);
+        this.pack();
+		this.setLocationRelativeTo(null);
+
 		
 		addWindowListener(new WindowAdapter(){
 			public void windowClosing(WindowEvent ev){
