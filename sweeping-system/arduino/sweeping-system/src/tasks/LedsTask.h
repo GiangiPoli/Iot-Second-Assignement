@@ -19,7 +19,7 @@ private:
   
   bool checkAndSetJustEntered();
   
-  enum { IDLE, WORKING, ALARM } state;
+  enum { IDLE, WORKING, PRE_ALARM, ALARM } state;
   long stateTimestamp;
   bool justEntered;
 
