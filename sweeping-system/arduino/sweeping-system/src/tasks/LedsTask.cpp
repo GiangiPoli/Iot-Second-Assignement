@@ -3,8 +3,8 @@
 #include "config.h"
 #include "kernel/Logger.h"
 
-LedsTask::LedsTask(Led* greenLed, Led* redLed, Context* pContext): 
-    pContext(pContext), greenLed(greenLed), redLed(redLed){
+LedsTask::LedsTask(Led* redLed, Led* greenLed, Context* pContext): 
+    redLed(redLed), greenLed(greenLed), pContext(pContext){
     setState(IDLE);
 }
   
@@ -55,7 +55,7 @@ void LedsTask::tick(){
 }
 
 
-void LedsTask::setState(int s){
+void LedsTask::setState(State s){
     state = s;
     stateTimestamp = millis();
     justEntered = true;

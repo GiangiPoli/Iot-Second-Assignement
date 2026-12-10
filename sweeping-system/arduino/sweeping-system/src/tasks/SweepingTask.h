@@ -15,24 +15,24 @@ public:
   void tick();
 
 private:  
-  void setState(int state);
+  enum State { IDLE, WORKING, PRE_ALARM, ALARM};  
+  State state;
+
+  void setState(State state);
   long elapsedTimeInState();
   void log(const String& msg);
   void resetSweep();
   void sweep();
   bool checkAndSetJustEntered();
   
-  enum { IDLE, WORKING, PRE_ALARM, ALARM} state;
   long stateTimestamp;
   bool justEntered;
-
-  ServoMotor* pMotor;
-  Context* pContext;
-  Potentiometer* pPot;
-
   int dir;
   int increaseAngle;
   bool toBeStopped;
+  Potentiometer* pPot;
+  ServoMotor* pMotor;
+  Context* pContext;
 };
 
 #endif
