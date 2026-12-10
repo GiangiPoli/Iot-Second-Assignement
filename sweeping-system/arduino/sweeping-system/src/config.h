@@ -23,6 +23,7 @@
 #define MOTOR_PERIOD 500
 #define SONAR_PERIOD 50
 #define BUTTONS_PERIOD 50
+#define LCD_PERIOD 500
 #define D2 2.0
 #define D1 0.5
 #define MAX_TIME 10000

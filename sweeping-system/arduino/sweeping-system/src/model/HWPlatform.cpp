@@ -8,6 +8,7 @@
 #include "devices/ServoMotorImpl.h"
 #include "kernel/Logger.h"
 #include "devices/Pot.h"
+#include "devices/LCD_I2C.h"
 
 void wakeUp(){}
 
@@ -21,6 +22,7 @@ HWPlatform::HWPlatform(){
   start = new ButtonImpl(BTN_START);
   stop = new ButtonImpl(BTN_STOP);
   reset = new ButtonImpl(BTN_RST);
+  lcd = new Lcd_I2C();
 }
 
 void HWPlatform::init(){
@@ -60,6 +62,10 @@ Led*  HWPlatform::getRedLed(){
 
 ServoMotor* HWPlatform::getMotor(){
   return this->pMotor;
+}
+
+Lcd_I2C* HWPlatform::getLcd(){
+  return this->lcd;
 }
 
 void HWPlatform::test(){

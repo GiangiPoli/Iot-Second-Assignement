@@ -9,6 +9,7 @@
 #include "devices/ButtonImpl.h"
 #include "devices/TempSensorTMP36.h"
 #include "devices/Sonar.h"
+#include "devices/Lcd_I2C.h"
 
 class HWPlatform {
 
@@ -26,6 +27,7 @@ public:
   Button* getStop();
   Button* getReset();
   TempSensorTMP36* getTempSensor();
+  Lcd_I2C* getLcd();
 
 
 private:
@@ -38,7 +40,7 @@ private:
   ButtonImpl* stop;
   ButtonImpl* reset;
   TempSensorTMP36* tempSensor;
-  
+  Lcd_I2C* lcd;
 };
 
 #endif

@@ -1,0 +1,363 @@
+{
+  "version": 1,
+  "author": "Bel",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd1",
+      "top": -210,
+      "left": -20,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "sonar",
+      "top": -200,
+      "left": 400,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo",
+      "top": -60,
+      "left": 330,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potSpeed",
+      "top": 260,
+      "left": 10,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": 110,
+      "left": 340,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRed",
+      "top": 110,
+      "left": 400,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rGreen",
+      "top": 170,
+      "left": 325,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rRed",
+      "top": 170,
+      "left": 385,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnStart",
+      "top": 240,
+      "left": 330,
+      "attrs": {
+        "color": "green",
+        "label": "START"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnStop",
+      "top": 240,
+      "left": 420,
+      "attrs": {
+        "color": "red",
+        "label": "STOP"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnReset",
+      "top": 240,
+      "left": 510,
+      "attrs": {
+        "color": "yellow",
+        "label": "RESET"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rPdStart",
+      "top": 320,
+      "left": 310,
+      "rotate": 90,
+      "attrs": {
+        "value": "10000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rPdStop",
+      "top": 320,
+      "left": 400,
+      "rotate": 90,
+      "attrs": {
+        "value": "10000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rPdReset",
+      "top": 320,
+      "left": 490,
+      "rotate": 90,
+      "attrs": {
+        "value": "10000"
+      }
+    },
+    {
+      "type": "wokwi-ntc-temperature-sensor",
+      "id": "temp1",
+      "top": 250,
+      "left": 150,
+      "attrs": {
+        "temperature": "24"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "lcd1:GND",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "lcd1:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "lcd1:SDA",
+      "uno:A4",
+      "green",
+      []
+    ],
+    [
+      "lcd1:SCL",
+      "uno:A5",
+      "purple",
+      []
+    ],
+    [
+      "sonar:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "sonar:GND",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "sonar:TRIG",
+      "uno:8",
+      "orange",
+      []
+    ],
+    [
+      "sonar:ECHO",
+      "uno:7",
+      "blue",
+      []
+    ],
+    [
+      "servo:V+",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "servo:GND",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "servo:PWM",
+      "uno:9",
+      "orange",
+      []
+    ],
+    [
+      "uno:13",
+      "rGreen:1",
+      "green",
+      []
+    ],
+    [
+      "rGreen:2",
+      "ledGreen:A",
+      "green",
+      []
+    ],
+    [
+      "ledGreen:C",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "uno:12",
+      "rRed:1",
+      "red",
+      []
+    ],
+    [
+      "rRed:2",
+      "ledRed:A",
+      "red",
+      []
+    ],
+    [
+      "ledRed:C",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btnStart:1.l",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "btnStart:2.l",
+      "uno:2",
+      "green",
+      []
+    ],
+    [
+      "btnStart:2.l",
+      "rPdStart:1",
+      "green",
+      []
+    ],
+    [
+      "rPdStart:2",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btnStop:1.l",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "btnStop:2.l",
+      "uno:3",
+      "green",
+      []
+    ],
+    [
+      "btnStop:2.l",
+      "rPdStop:1",
+      "green",
+      []
+    ],
+    [
+      "rPdStop:2",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btnReset:1.l",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "btnReset:2.l",
+      "uno:4",
+      "green",
+      []
+    ],
+    [
+      "btnReset:2.l",
+      "rPdReset:1",
+      "green",
+      []
+    ],
+    [
+      "rPdReset:2",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "potSpeed:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "potSpeed:GND",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "potSpeed:SIG",
+      "uno:A0",
+      "green",
+      []
+    ],
+    [
+      "temp1:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "temp1:GND",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "temp1:OUT",
+      "uno:A1",
+      "orange",
+      []
+    ]
+  ]
+}

@@ -9,6 +9,7 @@
 #include "tasks/LedsTask.h"
 #include "tasks/ButtonsTask.h"
 #include "tasks/SonarTask.h"
+#include "tasks/LcdTask.h"
 
 //#define __TESTING_HW__
 
@@ -41,10 +42,15 @@ void setup() {
   Task* pButtonsTask = new ButtonsTask(pHWPlatform->getStart(), pHWPlatform->getStop(), pHWPlatform->getReset(), pContext);
   pButtonsTask->init(BUTTONS_PERIOD);
 
+  Task* pLcdTask = new LcdTask(pHWPlatform->getLcd(), pContext);
+  pLcdTask->init(LCD_PERIOD);
+
+
   sched.addTask(pSweepingTask);
   sched.addTask(pLedsTask);
   sched.addTask(pButtonsTask);
   sched.addTask(pSonarTask);
+  sched.addTask(pLcdTask);
 #endif
 
 #ifdef __TESTING_HW__
