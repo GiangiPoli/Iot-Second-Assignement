@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include <avr/sleep.h>
 #include "config.h"
 #include "kernel/Scheduler.h"
 #include "kernel/Logger.h"
@@ -61,6 +62,27 @@ void setup() {
 #endif
 }
 
+void wakeUp() {}
+
+void goToSleep() {
+  Serial.flush();
+  attachInterrupt(digitalPinToInterrupt(BTN_START), wakeUp, RISING);
+  set_sleep_mode(SLEEP_MODE_PWR_DOWN);
+  sleep_enable();
+  sleep_mode();      
+  sleep_disable();
+  detachInterrupt(digitalPinToInterrupt(BTN_START));
+  pContext->setWorking();
+}
+
 void loop() {
-    sched.schedule();
+  sched.schedule();
+
+  //Se il sistema rimane in Idle per più di un secondo va in deep sleep
+  static int idleTicks = 0;
+  if (pContext->isIdle()) {
+    if (++idleTicks > 20) {   Serial.println("Buonanotte");idleTicks = 0; goToSleep(); }
+  } else {
+    idleTicks = 0;
+  }
 }
