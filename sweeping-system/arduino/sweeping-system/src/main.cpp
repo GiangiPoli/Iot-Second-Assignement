@@ -34,7 +34,7 @@ void setup() {
   Task* pSweepingTask = new SweepingTask(pHWPlatform->getPot(), pHWPlatform->getMotor(), pContext);
   pSweepingTask->init(MOTOR_PERIOD);
 
-  Task* pLedsTask = new LedsTask(pHWPlatform->getGreenLed(), pHWPlatform->getRedLed(), pContext);
+  Task* pLedsTask = new LedsTask(pHWPlatform->getRedLed(), pHWPlatform->getGreenLed(), pContext);
   pLedsTask->init(LEDS_PERIOD);
 
   Task* pSonarTask = new SonarTask(pHWPlatform->getSonar(), pContext, pHWPlatform->getTempSensor());
