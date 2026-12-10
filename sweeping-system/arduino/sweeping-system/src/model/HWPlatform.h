@@ -27,6 +27,7 @@ public:
   Button* getStop();
   Button* getReset();
   TempSensorTMP36* getTempSensor();
+  Lcd_I2C* getLcd();
 
 
 private:

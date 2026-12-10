@@ -26,9 +26,6 @@ HWPlatform::HWPlatform(){
 }
 
 void HWPlatform::init(){
-  lcd->init();
-  lcd->setCursor(2,1);
-  lcd->write("Hello World!");
 }
 
 Potentiometer* HWPlatform::getPot(){
@@ -65,6 +62,10 @@ Led*  HWPlatform::getRedLed(){
 
 ServoMotor* HWPlatform::getMotor(){
   return this->pMotor;
+}
+
+Lcd_I2C* HWPlatform::getLcd(){
+  return this->lcd;
 }
 
 void HWPlatform::test(){
