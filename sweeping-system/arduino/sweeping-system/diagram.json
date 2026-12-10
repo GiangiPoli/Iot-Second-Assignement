@@ -41,13 +41,6 @@
       "attrs": {}
     },
     {
-      "type": "wokwi-potentiometer",
-      "id": "potTemp",
-      "top": 260,
-      "left": 150,
-      "attrs": {}
-    },
-    {
       "type": "wokwi-led",
       "id": "ledGreen",
       "top": 110,
@@ -143,6 +136,15 @@
       "rotate": 90,
       "attrs": {
         "value": "10000"
+      }
+    },
+    {
+      "type": "wokwi-ntc-temperature-sensor",
+      "id": "temp1",
+      "top": 250,
+      "left": 150,
+      "attrs": {
+        "temperature": "24"
       }
     }
   ],
@@ -340,19 +342,19 @@
       []
     ],
     [
-      "potTemp:VCC",
+      "temp1:VCC",
       "uno:5V",
       "red",
       []
     ],
     [
-      "potTemp:GND",
+      "temp1:GND",
       "uno:GND.2",
       "black",
       []
     ],
     [
-      "potTemp:SIG",
+      "temp1:OUT",
       "uno:A1",
       "orange",
       []
