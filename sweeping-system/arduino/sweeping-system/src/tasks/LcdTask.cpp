@@ -41,9 +41,6 @@ void LcdTask::tick(){
                                           : "Dist: " + String(d, 2) + " m");
 }
 
-/* Scrive una riga intera: riempie con spazi per cancellare il testo
-   precedente e taglia a 20 caratteri, perché su un 20x4 il testo che
-   sfora dalla riga 0 finisce sulla riga 2 (e dalla 1 sulla 3). */
 void LcdTask::printLine(int row, String text){
     while (text.length() < LCD_COLS) text += ' ';
     lcd->setCursor(0, row);
