@@ -23,9 +23,22 @@ public class MonitoringAgent extends Thread {
 				// logger.log("new msg: "+msg);				
 				if (msg.startsWith(APP_PREFIX)){
 					String cmd = msg.substring(APP_PREFIX.length()); 
-					String parts = cmd.split(":")[0];
+					String[] parts = cmd.split(":");
 					System.out.println("new command: "+cmd);
-					logger.log("new command: "+cmd);				
+					logger.log("new command: "+cmd);
+					
+					if(parts[0].equals("STATE")){
+						if(parts[1].equals("IDLE")){
+							view.resetSectors();
+							view.updateState(parts[1]);
+						} else {
+							view.updateState(parts[1]);
+						}
+					} else if(parts[0].equals("SECTOR")) {
+						int s = Integer.parseInt(parts[1]);
+						double d = Double.parseDouble(parts[2]);
+						view.updateSector(s, d);
+					}
 
 				} else if (msg.startsWith(LOG_PREFIX)){
 					this.logger.log(msg.substring(LOG_PREFIX.length()));

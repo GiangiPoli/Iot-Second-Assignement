@@ -3,7 +3,9 @@ package esiot.sweeping_system;
 import java.util.Date;
 
 import javax.swing.*;
-
+/*
+ LogView è un "Serial Monitor" integrato nella GUI per leggere i messaggi di log o debug provenienti da Arduino.
+*/
 class LogView extends JFrame  {
 
 	private JTextArea log;

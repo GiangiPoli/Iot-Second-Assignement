@@ -22,7 +22,7 @@ class DashboardLauncher   {
 	    view = new DashboardView();
 		log = new LogView();
 		
-		String portName = "/dev/cu.usbmodem212201";
+		String portName = "/dev/cu.usbmodem101";
 		DashboardController contr = new DashboardController(portName,view,log);
 		view.registerController(contr);
 		

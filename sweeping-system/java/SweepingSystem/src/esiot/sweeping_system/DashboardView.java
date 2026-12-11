@@ -19,7 +19,7 @@ import javax.swing.table.DefaultTableModel;
 class DashboardView extends JFrame implements ActionListener  {
 
 	/*
-	 * Lo start e stop servono per la parte opzionale (SE LA VOLGIAMO FARE) 
+	 * Lo start e stop servono per la parte opzionale (SE LA VOGLIAMO FARE) 
 	*/
 	private JButton start;
 	private JButton stop;
@@ -45,6 +45,8 @@ class DashboardView extends JFrame implements ActionListener  {
 		JPanel mainPanel = new JPanel();
 		mainPanel.setLayout(new BorderLayout());
 
+		stateLabel.setText("State: IDEAL");
+
 		JPanel buttonPanel = new JPanel();
 		start = new JButton("Start");
 		start.setEnabled(false);
@@ -63,6 +65,7 @@ class DashboardView extends JFrame implements ActionListener  {
 
 		mainPanel.add(scrollPane, BorderLayout.CENTER);
 		mainPanel.add(buttonPanel, BorderLayout.SOUTH);
+		mainPanel.add(stateLabel, BorderLayout.EAST);
         this.setLayout(new BorderLayout());
         this.add(mainPanel, BorderLayout.CENTER);
         this.pack();
@@ -77,6 +80,10 @@ class DashboardView extends JFrame implements ActionListener  {
 	}
 	
 	public void display() {
+		/**
+		 * SwingUtilities.invokeLater(() -> {...} è un modo per dire a Java "non modificare la grafica 
+		 * da questo thread secondario; metti in coda l'aggiornamento ed eseguilo sul thread grafico di Swing".
+		 */
 		SwingUtilities.invokeLater(() -> {
 			this.setVisible(true);
 		});
@@ -95,5 +102,32 @@ class DashboardView extends JFrame implements ActionListener  {
 			  ex.printStackTrace();
 
 		  }
+	}
+
+	public void updateState(String state){
+		SwingUtilities.invokeLater(() -> {
+			stateLabel.setText("State: " + state);
+		});
+	}
+
+	public void updateSector(int sector, double distance){
+		SwingUtilities.invokeLater(() -> {
+			if(distance >= 0){
+				tableModel.setValueAt("SI", sector, 1);
+				tableModel.setValueAt(distance, sector, 2);
+			} else {
+				tableModel.setValueAt("NO", sector, 1);
+				tableModel.setValueAt("--", sector, 2);
+			}
+		});
+	}
+
+	public void resetSectors(){
+		SwingUtilities.invokeLater(() -> {
+			for(int i=0; i<N; i++){
+				tableModel.setValueAt("--", i, 1);
+				tableModel.setValueAt("--", i, 2);
+			}
+		});
 	}
 }
