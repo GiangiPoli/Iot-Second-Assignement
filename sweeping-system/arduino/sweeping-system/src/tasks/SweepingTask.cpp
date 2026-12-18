@@ -39,7 +39,7 @@ void SweepingTask::tick(){
         if (pMotor->getPosition() == 0){
             pMotor->off();
         }
-        if (pContext->isWorking() && pMotor->getPosition() == 0) {
+        if (pContext->isWorking()) {
             pMotor->on();
             pContext->setNewSector();
             setState(WORKING);
