@@ -78,8 +78,10 @@ void SweepingTask::tick(){
         pPot->sync();
         pMotor->setPosition(pPot->getValue() * 180);
         pContext->setSector(pPot->getValue() * N);
-        Serial.println("Valore Potenziometro -> ", pPot->getValue());
-        Serial.println("Numero Settore -> ", pPot->getValue() * N);
+        Serial.println("Valore Potenziometro -> ");
+        Serial.print( pPot->getValue());
+        Serial.println("Numero Settore -> ");
+        Serial.print( pPot->getValue()*N);
         pContext->setNewSector();
         if (pContext->isWorking()) {
             resetSweep();
