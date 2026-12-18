@@ -9,7 +9,7 @@ ButtonsTask::ButtonsTask(Button* start, Button* stop, Button* reset, Context* pC
 void ButtonsTask::tick() {
     if (pContext->isIdle() && start->isPressed()) {
         pContext->setWorking();
-    } else if ((pContext->isWorking() || pContext->isPreAlarm())&& stop->isPressed()) {
+    } else if (pContext->isWorking()&& stop->isPressed()) {
         pContext->setIdle();
     } else if (pContext->isAlarm() && reset->isPressed()) {
         pContext->setWorking();
