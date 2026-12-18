@@ -7,7 +7,7 @@ SonarTask::SonarTask(Sonar* sonar, Context* pContext, TempSensorTMP36* tempSenso
 	: sonar(sonar), pContext(pContext), tempSensor(tempSensor), stateTimestamp(0), justEntered(true) {}
 
 void SonarTask::tick() {
-    bool active = pContext->isWorking() || pContext->isPreAlarm();
+    bool active = pContext->isWorking() || pContext->isPreAlarm() || pContext->isAlarm();
     if (!active || !pContext->hasNewSector()) {
         return;
     }
