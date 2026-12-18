@@ -13,7 +13,7 @@ public:
   void on();
   bool isOn();
   void setPosition(int angle);
-  int getPosition() = 0;
+  int getPosition();
   void off();
     
 private:
