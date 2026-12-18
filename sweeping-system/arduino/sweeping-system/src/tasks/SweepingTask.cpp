@@ -34,12 +34,13 @@ void SweepingTask::tick(){
     switch (state){    
     case IDLE: {
         if(checkAndSetJustEntered()){
+         resetSweep();  
+        }
+        if (pMotor->getPosition() == 0){
             pMotor->off();
         }
-
-        if (pContext->isWorking()) {
+        if (pContext->isWorking() && pMotor->getPosition() == 0) {
             pMotor->on();
-            resetSweep();
             pContext->setNewSector();
             setState(WORKING);
         }
