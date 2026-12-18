@@ -77,7 +77,7 @@ void SweepingTask::tick(){
     case ALARM: {
         pPot->sync();
         pMotor->setPosition(pPot->getValue() * 180);
-        pContext->setSector(pPot->getValue() * (N-1));
+        pContext->setSector(pPot->getValue() * (N));
         pContext->setNewSector();
         if (pContext->isWorking()) {
             resetSweep();
