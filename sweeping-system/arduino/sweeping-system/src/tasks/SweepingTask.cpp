@@ -83,6 +83,10 @@ void SweepingTask::tick(){
             resetSweep();
             pContext->setNewSector();
             setState(WORKING);
+        } else if(pContext->isPreAlarm()){
+            resetSweep();
+            pContext->setNewSector();
+            setState(PRE_ALARM);
         }
         break;
     }
