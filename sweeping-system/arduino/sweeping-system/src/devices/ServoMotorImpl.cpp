@@ -30,6 +30,9 @@ void ServoMotorImpl::setPosition(int angle){
   motor.write(544 + angle*coeff);              
 }
 
+int ServoMotorImpl::getPosition(){
+  return motor.read();
+}
 void ServoMotorImpl::off(){
   _on = false;
   motor.detach();
